@@ -1,0 +1,8 @@
+.DS_Store
+
+# Anthropic's proprietary Latin fonts are not redistributed with this theme.
+# See README.md -> Latin fonts.
+anthropic-research-fonts/*.otf
+
+# Release archives built by scripts/package.sh
+dist/

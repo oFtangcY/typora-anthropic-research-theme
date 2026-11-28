@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typora outline preview</title>
+<link rel="stylesheet" href="../anthropic-research.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--paper); }
+  body { overflow: hidden; }
+
+  .mock-app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 700px;
+    overflow: hidden;
+  }
+
+  #typora-sidebar {
+    position: relative;
+    flex: 0 0 300px;
+    width: 300px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--rule);
+  }
+
+  #typora-sidebar .sidebar-content {
+    position: relative;
+    top: 0;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #typora-sidebar #outline-content {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .mock-editor {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .mock-editor #write {
+    max-width: 646px;
+    margin: 0 auto;
+    padding: 82px 32px 0;
+  }
+
+  .mock-editor #write > h2:first-child { margin-top: 0; }
+  .mock-editor #write > p { max-width: 100%; }
+</style>
+</head>
+<body class="typora-node active-tab-outline">
+<div class="mock-app">
+  <div id="typora-sidebar">
+    <div class="sidebar-content" id="sidebar-content">
+      <div id="outline-content" class="outline-content sidebar-content-content">
+        <ul class="outline-children">
+          <li class="outline-item-wrapper outline-h1 outline-item-open">
+            <div class="outline-item">
+              <span class="outline-expander"></span>
+              <span class="outline-label">The Unit of Adoption</span>
+            </div>
+            <ul class="outline-children">
+              <li class="outline-item-wrapper outline-h2 outline-item-single">
+                <div class="outline-item">
+                  <span class="outline-expander"></span>
+                  <span class="outline-label">The tool is not the unit</span>
+                </div>
+                <ul class="outline-children"></ul>
+              </li>
+              <li class="outline-item-wrapper outline-h2 outline-item-single">
+                <div class="outline-item">
+                  <span class="outline-expander"></span>
+                  <span class="outline-label">Three ways work changes</span>
+                </div>
+                <ul class="outline-children"></ul>
+              </li>
+              <li class="outline-item-wrapper outline-h2 outline-item-single outline-item-active">
+                <div class="outline-item">
+                  <span class="outline-expander"></span>
+                  <span class="outline-label outline-active">The seam is the work</span>
+                </div>
+                <ul class="outline-children"></ul>
+              </li>
+              <li class="outline-item-wrapper outline-h2 outline-item-open">
+                <div class="outline-item">
+                  <span class="outline-expander"></span>
+                  <span class="outline-label">What to measure</span>
+                </div>
+                <ul class="outline-children">
+                  <li class="outline-item-wrapper outline-h3 outline-item-single">
+                    <div class="outline-item">
+                      <span class="outline-expander"></span>
+                      <span class="outline-label">A short test</span>
+                    </div>
+                    <ul class="outline-children"></ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mock-editor">
+    <div id="write" class="typora-export">
+      <h2>The seam is the work</h2>
+      <p>When a task speeds up, the constraint moves. A team that once waited for a first draft now waits for review. A team that once waited for data now waits for someone to decide what the data means. The new bottleneck is the seam between the accelerated part and the part that still depends on a person.</p>
+      <p>This is why tool-centric adoption so often stalls at the pilot stage. The tool performs well in the demo, then meets a workflow that was never designed for its output. The draft is longer than the reviewer expected. The summary omits the caveat that made the decision safe. The agent’s work is correct but arrives in a system that cannot accept it.</p>
+      <p>Three design moves make the seam visible:</p>
+      <ul>
+        <li><strong>Name the handoff.</strong> Every workflow has at least one place where work changes hands. Say who receives it, in what form, and what “done” means at that point.</li>
+        <li><strong>Make the exception path explicit.</strong> The model will be uncertain. Decide in advance who handles the uncertain case, and make flagging an expected outcome rather than a failure.</li>
+        <li><strong>Keep a human finish line.</strong> Someone must be able to explain why the result was accepted. If no person can do that, the workflow is not ready for autonomy.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

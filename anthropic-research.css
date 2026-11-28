@@ -1,0 +1,2167 @@
+/* ==========================================================================
+   Anthropic Research — a Typora theme for long-form reading
+   Version: 1.0.0 (2026-11-28)
+   --------------------------------------------------------------------------
+   Screen: warm paper, a 646px measure, serif body, sans headings.
+   Outline: an outline-only panel with a numbered, ruled contents list after
+            Anthropic research pages.
+   Print : US Letter, 406pt measure, 11/18 serif, sans section heads,
+           438.16pt code panels, full-width figures, running footer.
+   Fonts : ./anthropic-research-fonts/ (Latin OTFs added locally; CJK subsets bundled)
+   ========================================================================== */
+
+:root {
+  --paper:        #FAF9F5;
+  --paper-raised: #FCFBF7;
+  --paper-sunk:   #F2EFE7;
+
+  --ink:          #231F20;
+  --ink-soft:     #414042;
+  --ink-muted:    #6B6A67;
+  --ink-faint:    #939598;
+
+  --rule:         #DCD7CB;
+  --rule-soft:    #E8E4D9;
+
+  --link:         #315F9D;
+  --link-hover:   #1F4A80;
+
+  --sage:         #C7D7D1;
+  --sage-light:   #E4EBE6;
+  --sage-ink:     #3F5B52;
+
+  --code-bg:      #E6E7E8;
+
+  /* Latin faces first, Chinese companions second: each script keeps the face
+     drawn for it, and system fonts stay a last resort. */
+  --serif: "Anthropic Serif Text", "Anthropic Serif SC", "Iowan Old Style",
+           "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --display: "Anthropic Serif Display", "Anthropic Serif Text",
+             "Anthropic Serif SC Display", "Anthropic Serif SC",
+             "Iowan Old Style", "Songti SC", Georgia, serif;
+  --sans: "Anthropic Sans Text", "Anthropic Sans SC", -apple-system,
+          BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Anthropic Mono", "Anthropic Mono SC", "Sarasa Mono SC",
+          "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --serif-em: "Anthropic Serif Text", "Anthropic Kai SC", "Kaiti SC",
+              "STKaiti", "Songti SC", serif;
+
+  --measure: 646px;
+}
+
+/* --------------------------------------------------------------------------
+   Fonts
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Anthropic Serif Text";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Text-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Text";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Text-Semibold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Text";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Text-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Text";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Text-SemiboldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Sans Text";
+  src: url("./anthropic-research-fonts/AnthropicSans-Text-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Sans Text";
+  src: url("./anthropic-research-fonts/AnthropicSans-Text-Semibold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Sans Text";
+  src: url("./anthropic-research-fonts/AnthropicSans-Text-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Sans Text";
+  src: url("./anthropic-research-fonts/AnthropicSans-Text-SemiboldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Mono";
+  src: url("./anthropic-research-fonts/AnthropicMono-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Mono";
+  src: url("./anthropic-research-fonts/AnthropicMono-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Display";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Display-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Display";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Display-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif Display";
+  src: url("./anthropic-research-fonts/AnthropicSerif-Display-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   Chinese companions
+   --------------------------------------------------------------------------
+   The Anthropic files carry no Han glyphs, so Chinese continues the same
+   three-track system with matching open-licence faces:
+
+     serif  Noto Serif SC       body text, quotes, tables
+     sans   Noto Sans SC        section heads, labels, captions
+     mono   Noto Sans Mono CJK  Chinese in code
+     kai    LXGW WenKai         emphasis and H6
+
+   The weights are optically matched, not copied. Source Han reads lighter
+   than Anthropic Serif at the same nominal weight, so 400 maps to a 450
+   text instance and 600 to 550; the display cut is 500, since the Latin
+   Display Regular has more presence at 42px. The kai face is declared
+   italic even though the file is upright: that keeps Chinese emphasis in
+   kai instead of a synthetic oblique, while Latin emphasis still picks
+   the real Anthropic italic ahead of it.
+
+   Each face is subset to GB2312 hanzi plus CJK punctuation. Characters
+   outside that set fall through to Songti SC / PingFang SC, and the
+   unicode-range keeps Latin from ever being set in the Chinese faces.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Anthropic Serif SC";
+  src: url("./anthropic-research-fonts/cjk/NotoSerifSC-Text-450.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Serif SC";
+  src: url("./anthropic-research-fonts/cjk/NotoSerifSC-Text-550.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Serif SC Display";
+  src: url("./anthropic-research-fonts/cjk/NotoSerifSC-Display-500.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Sans SC";
+  src: url("./anthropic-research-fonts/cjk/NotoSansSC-Text-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Sans SC";
+  src: url("./anthropic-research-fonts/cjk/NotoSansSC-Text-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Mono SC";
+  src: url("./anthropic-research-fonts/cjk/NotoSansMonoCJKsc-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Anthropic Kai SC";
+  src: url("./anthropic-research-fonts/cjk/LXGWWenKai-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+                 U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+/* --------------------------------------------------------------------------
+   The page
+   -------------------------------------------------------------------------- */
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#write {
+  box-sizing: content-box;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 92px) 32px 128px;
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.74;
+  color: var(--ink);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+  font-synthesis: none;
+  line-break: strict;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--link);
+  word-wrap: break-word;
+}
+
+#write > *:first-child {
+  margin-top: 0 !important;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Headings
+   -------------------------------------------------------------------------- */
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-feature-settings: "ss01" 0;
+  font-feature-settings: "ss01" 0;
+}
+
+#write h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.16;
+  letter-spacing: -0.008em;
+  margin: 2.4em 0 26px;
+}
+
+#write > h1:first-child {
+  margin-top: 0;
+}
+
+/* The hairline under the title is the theme's one ornament. */
+#write h1::after {
+  content: "";
+  display: block;
+  width: 53%;
+  height: 1px;
+  margin-top: 0.52em;
+  background: var(--ink);
+  opacity: 0.9;
+}
+
+/* A paragraph directly after H1 reads as a standfirst. */
+#write h1 + p {
+  max-width: 56ch;
+  margin-top: 0.1em;
+  margin-bottom: 2.3em;
+  font-size: 1.11em;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+
+#write h2 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.004em;
+  margin: 1.9em 0 0.58em;
+}
+
+#write h3 {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  margin: 1.65em 0 0.32em;
+}
+
+#write h4 {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 1.5em 0 0.28em;
+}
+
+#write h5 {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 1.7em 0 0.35em;
+}
+
+#write h6 {
+  font-family: var(--serif-em);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 1.5em 0 0.3em;
+}
+
+#write h1 a,
+#write h2 a,
+#write h3 a,
+#write h4 a,
+#write h5 a,
+#write h6 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   Text
+   -------------------------------------------------------------------------- */
+
+#write p {
+  margin: 0 0 1.15em;
+  orphans: 2;
+  widows: 2;
+}
+
+#write p:last-child {
+  margin-bottom: 0;
+}
+
+#write strong {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#write em {
+  font-style: italic;
+}
+
+/* Chinese emphasis is a change of face, not a slanted Song. Apply kai only
+   in running-text contexts: Latin emphasis keeps the real Anthropic italic
+   ahead of it, and UI/captions are left alone. */
+#write p em,
+#write li em,
+#write blockquote em,
+#write td em,
+#write dd em {
+  font-family: var(--serif-em);
+}
+
+#write strong em,
+#write em strong {
+  font-style: italic;
+  font-weight: 600;
+}
+
+#write a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.7px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(49, 95, 157, 0.5);
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+#write a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+#write mark {
+  background: var(--sage-light);
+  color: var(--ink);
+  padding: 0 0.12em;
+}
+
+#write small {
+  font-size: 0.85em;
+  color: var(--ink-soft);
+}
+
+#write sup,
+#write sub {
+  font-size: 0.64em;
+  line-height: 0;
+}
+
+#write sup {
+  vertical-align: super;
+}
+
+#write sub {
+  vertical-align: sub;
+}
+
+#write kbd {
+  font-family: var(--sans);
+  font-size: 0.8em;
+  padding: 0.1em 0.42em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Lists
+   -------------------------------------------------------------------------- */
+
+#write ul,
+#write ol {
+  margin: 0 0 1.15em;
+  padding-left: 28px;
+}
+
+#write ul {
+  list-style: none;
+}
+
+#write ul > li {
+  position: relative;
+}
+
+#write ul > li::before {
+  content: "•";
+  position: absolute;
+  left: -28px;
+  top: 0;
+  width: 28px;
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+#write ol {
+  list-style: none;
+}
+
+#write ol > li {
+  position: relative;
+}
+
+#write ol > li::before {
+  content: counter(list-item) ". ";
+  position: absolute;
+  left: -28px;
+  top: 0;
+  width: 28px;
+  font-family: var(--sans);
+  font-size: 0.92em;
+  color: var(--ink-muted);
+}
+
+#write li {
+  margin: 0 0 0.3em;
+  padding-left: 0;
+}
+
+#write li:last-child {
+  margin-bottom: 0;
+}
+
+#write li > p {
+  margin: 0;
+}
+
+#write li > ul,
+#write li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.15em;
+}
+
+#write li > ul > li:last-child,
+#write li > ol > li:last-child {
+  margin-bottom: 0;
+}
+
+#write .task-list-item::before,
+#write li.task-list-item::before {
+  content: none;
+  display: none;
+}
+
+#write .task-list-item {
+  padding-left: 0;
+}
+
+#write .task-list-item input[type="checkbox"] {
+  margin: 0 0.55em 0 -2px;
+  accent-color: var(--link);
+}
+
+#write ul.task-list {
+  padding-left: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Quotes
+   -------------------------------------------------------------------------- */
+
+#write blockquote {
+  margin: 1.45em 0 1.45em 36px;
+  padding: 0;
+  border: 0;
+  font-family: var(--serif);
+  font-size: 1em;
+  line-height: 1.74;
+  color: var(--ink);
+}
+
+#write blockquote p {
+  margin: 0 0 1.15em;
+}
+
+#write blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+#write blockquote strong {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Code
+   -------------------------------------------------------------------------- */
+
+/* Code must always render the case authored, never inherit a heading or
+   UI text-transform. */
+#write pre,
+#write pre *,
+#write code,
+#write tt {
+  text-transform: none;
+}
+
+#write code,
+#write tt {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  color: var(--ink);
+  background: var(--code-bg);
+  padding: 0.08em 0.3em;
+  border-radius: 2px;
+}
+
+/* Only the outer fence is a "panel". CodeMirror renders each logical line
+   as its own <pre class="CodeMirror-line">, so a bare `#write pre` selector
+   would also give every line 16px of padding and 1.6em margins. */
+#write pre.md-fences,
+#write > pre {
+  position: relative;
+  margin: 1.6em 0 1.6em -20px;
+  width: calc(100% + 40px);
+  padding: 16px 20px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--code-bg);
+  border: 0;
+  border-radius: 2px;
+  overflow: auto;
+  -webkit-font-smoothing: auto;
+}
+
+#write pre.md-fences .CodeMirror,
+#write pre.md-fences .CodeMirror-scroll {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.65;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  height: auto;
+  min-height: 0;
+}
+
+#write pre.md-fences .CodeMirror-lines {
+  padding: 0;
+}
+
+/* CodeMirror lines are <pre> elements. Reset the block box completely so
+   focused and unfocused fences share the same compact 14px/1.6 rhythm. */
+#write pre.md-fences .CodeMirror-line,
+#write pre.md-fences .CodeMirror-code > pre {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.65;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  text-transform: none;
+}
+
+#write pre.md-fences .CodeMirror-gutters {
+  background: transparent;
+  border-right: 0;
+}
+
+#write pre.md-fences .CodeMirror-linenumber {
+  color: #A3A19A;
+  padding-right: 12px;
+}
+
+#write pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+#write .md-lang,
+#write .code-tooltip {
+  display: none !important;
+}
+
+/* A restrained four-colour syntax palette. */
+#write .cm-s-inner .cm-keyword,
+#write .cm-s-inner .cm-atom {
+  color: #8A4B2F;
+}
+#write .cm-s-inner .cm-string,
+#write .cm-s-inner .cm-string-2 {
+  color: #5A6B4F;
+}
+#write .cm-s-inner .cm-number,
+#write .cm-s-inner .cm-builtin {
+  color: #8A6A2F;
+}
+#write .cm-s-inner .cm-comment {
+  color: #8A8880;
+  font-style: italic;
+}
+#write .cm-s-inner .cm-def,
+#write .cm-s-inner .cm-variable-2 {
+  color: var(--link);
+}
+#write .cm-s-inner .cm-tag,
+#write .cm-s-inner .cm-attribute {
+  color: #6B4E71;
+}
+#write .cm-s-inner .cm-operator,
+#write .cm-s-inner .cm-variable,
+#write .cm-s-inner .cm-property,
+#write .cm-s-inner .cm-meta {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+
+#write table {
+  width: 100%;
+  margin: 1.7em 0 1.9em;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+#write th {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-soft);
+  vertical-align: bottom;
+}
+
+#write td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+}
+
+#write tr:last-child td {
+  border-bottom: 0;
+}
+
+#write tbody tr:hover {
+  background: rgba(199, 215, 209, 0.18);
+}
+
+#write .table-figure {
+  overflow-x: auto;
+}
+
+#write .table-figure table {
+  margin: 0.6em 0 0.6em;
+}
+
+/* --------------------------------------------------------------------------
+   Figures and captions
+   -------------------------------------------------------------------------- */
+
+#write img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em auto 1.6em;
+  border: 0;
+  border-radius: 0;
+}
+
+#write p:has(> img:only-child) {
+  margin: 1.8em 0 1.6em;
+}
+
+#write p:has(> img:only-child) img {
+  margin: 0;
+}
+
+/* The paragraph that follows a full-width image is read as its caption. */
+#write p:has(> img:only-child) + p {
+  margin-top: -0.15em;
+  margin-bottom: 2.1em;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+#write p:has(> img:only-child) + p strong {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#write figure {
+  margin: 1.8em 0 1.6em;
+}
+
+#write figure img {
+  margin: 0;
+}
+
+#write figcaption {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+#write figcaption strong {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Rules
+   -------------------------------------------------------------------------- */
+
+#write hr {
+  width: 100%;
+  height: 0;
+  margin: 2.6em 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Table of contents
+   -------------------------------------------------------------------------- */
+
+#write .md-toc {
+  margin: 2.2em 0 2.6em;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#write .md-toc-content {
+  margin: 0;
+}
+
+#write .md-toc-item {
+  margin: 0 0 0.38em;
+}
+
+#write .md-toc-item a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+#write .md-toc-item a:hover {
+  border-bottom-color: var(--rule);
+}
+
+#write .md-toc-h1 {
+  font-weight: 600;
+}
+
+#write .md-toc-h2 {
+  padding-left: 1.2em;
+  color: var(--ink-soft);
+}
+
+#write .md-toc-h3 {
+  padding-left: 2.4em;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Footnotes
+   -------------------------------------------------------------------------- */
+
+#write sup,
+#write .md-footnote {
+  font-size: 0.64em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+#write sup a,
+#write .footnote-ref {
+  color: inherit;
+  text-decoration: none;
+}
+
+#write .footnotes,
+#write .footnote {
+  position: relative;
+  margin-top: 3.2em;
+  padding-top: 1.15em;
+  font-family: var(--serif);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+#write .footnotes::before,
+#write .footnote::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 1px;
+  background: var(--rule);
+}
+
+#write .footnotes hr,
+#write .footnote hr {
+  display: none;
+}
+
+#write .footnotes ol,
+#write .footnote ol {
+  margin: 0;
+  padding-left: 1.35em;
+  list-style: none;
+}
+
+#write .footnotes li,
+#write .footnote li {
+  position: relative;
+  margin: 0 0 0.8em;
+}
+
+#write .footnotes li::before,
+#write .footnote li::before {
+  content: counter(list-item);
+  position: absolute;
+  left: -1.2em;
+  top: -0.15em;
+  width: 1.2em;
+  font-size: 0.72em;
+  color: var(--ink-muted);
+}
+
+#write .footnotes p,
+#write .footnote p {
+  margin: 0;
+}
+
+#write .footnote-backref {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Front matter / metadata block
+   -------------------------------------------------------------------------- */
+
+#write pre.md-meta-block {
+  margin: 0 0 2.4em;
+  padding: 0 0 1.1em;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  width: auto;
+  margin-left: 0;
+  padding-left: 0;
+  padding-right: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  white-space: pre-wrap;
+  overflow: visible;
+}
+
+/* --------------------------------------------------------------------------
+   Typora chrome
+   -------------------------------------------------------------------------- */
+
+#typora-sidebar {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  border-right: 1px solid var(--rule);
+  -webkit-font-smoothing: antialiased;
+}
+
+#typora-sidebar .sidebar-content {
+  top: 20px;
+  border: 0;
+  background: var(--paper);
+}
+
+/* The panel is outline-only. Hide Typora's Files / Outline / Search tab
+   strip (including the duplicate Files back-tab shown in search mode) and
+   the outline title/divider, then close the space the strip reserved.
+   Panel switching remains available from Typora's menu and shortcuts. */
+#typora-sidebar .info-panel-tab-wrapper,
+#typora-sidebar .sidebar-osx-tab,
+#typora-sidebar .sidebar-tabs,
+#typora-sidebar .outline-title-wrapper,
+#typora-sidebar .outline-title-divider {
+  display: none !important;
+}
+
+#typora-sidebar .file-list-item {
+  margin: 1px 12px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: var(--ink-soft);
+}
+
+#typora-sidebar .file-list-item:hover {
+  background: rgba(35, 31, 32, 0.045);
+}
+
+#typora-sidebar .file-list-item.active {
+  background: var(--paper-sunk);
+  color: var(--ink);
+}
+
+#typora-sidebar .file-list-item.active .file-node-icon {
+  color: var(--link);
+}
+
+#typora-sidebar .file-node-content:hover {
+  background: rgba(35, 31, 32, 0.04);
+}
+
+/* ---------- Outline ----------
+   A transcription of the numbered contents list on Anthropic research
+   articles: 13/20 sans labels, Anthropic Mono zero-padded section numbers,
+   16px between number and label, 12px above and below each row, and a 1px
+   top rule per row. The H1 is the article title above the list, not a row;
+   H2s are numbered 01, 02, …; H3 aligns with the label column, and each
+   deeper level adds 32px.
+   The current heading is marked only by darkening its number and label —
+   no pill, no fill, no weight change. */
+
+#typora-sidebar .sidebar-content-content {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+#typora-sidebar #outline-content {
+  box-sizing: border-box;
+  padding: 8px 20px 40px;
+  counter-reset: outline-section;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+#typora-sidebar .outline-content ul,
+#typora-sidebar .outline-content li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#typora-sidebar .outline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+#typora-sidebar .outline-item:hover {
+  margin: 0;
+  border-top-color: var(--rule);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+#typora-sidebar .outline-label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+
+#typora-sidebar .outline-label:hover {
+  text-decoration: none;
+}
+
+/* H1: the document title, set in the display serif above the numbered list.
+   Each H1 starts a fresh section counter, so multi-part documents number
+   01, 02, … within each part instead of running on across titles. */
+#typora-sidebar .outline-h1 {
+  counter-reset: outline-section;
+}
+
+#typora-sidebar .outline-h1 > .outline-item {
+  min-height: 0;
+  padding: 0 0 15px;
+  border-top: 0;
+  color: var(--ink-soft);
+  font-family: var(--display);
+  font-size: 16.5px;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+}
+
+#typora-sidebar .outline-h1:first-child > .outline-item {
+  padding-top: 1px;
+}
+
+#typora-sidebar .outline-h1:not(:first-child) > .outline-item {
+  margin-top: 15px;
+  padding-top: 19px;
+  border-top: 1px solid var(--rule);
+}
+
+#typora-sidebar .outline-h1 > .outline-item .outline-label {
+  font-family: var(--display);
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  color: var(--ink-soft);
+}
+
+/* H2: numbered sections. The counter runs through the document. */
+#typora-sidebar .outline-h2 > .outline-item::before {
+  counter-increment: outline-section;
+  content: counter(outline-section, decimal-leading-zero);
+  flex: none;
+  width: 16px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "pnum" on, "lnum" on, "liga" on;
+  text-transform: uppercase;
+  transition: color 120ms ease;
+}
+
+/* H3 aligns with the H2 label column; deeper levels add 32px each. */
+#typora-sidebar .outline-h3 > .outline-item {
+  padding-left: 32px;
+}
+
+#typora-sidebar .outline-h4 > .outline-item {
+  padding-left: 64px;
+}
+
+#typora-sidebar .outline-h5 > .outline-item {
+  padding-left: 96px;
+}
+
+#typora-sidebar .outline-h6 > .outline-item {
+  padding-left: 128px;
+}
+
+/* Current heading: darken both columns, nothing else. */
+#typora-sidebar .outline-item-active > .outline-item,
+#typora-sidebar .outline-item-active > .outline-item:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+#typora-sidebar .outline-item-active > .outline-item .outline-label,
+#typora-sidebar .outline-h1.outline-item-active > .outline-item .outline-label {
+  color: var(--ink);
+}
+
+#typora-sidebar .outline-h2.outline-item-active > .outline-item::before {
+  color: var(--ink);
+}
+
+#typora-sidebar .outline-label.outline-active {
+  color: var(--ink);
+}
+
+/* Typora bolds .outline-active when the sidebar is pinned; the site does
+   not change weight, so keep the label at 400 in every active form. */
+#typora-sidebar .outline-active,
+#typora-sidebar .outline-item-active > .outline-item .outline-label {
+  font-weight: 400;
+}
+
+#typora-sidebar .outline-item:hover .outline-label,
+#typora-sidebar .outline-h1 > .outline-item:hover .outline-label {
+  color: var(--ink);
+}
+
+/* Expanders stay out of the way until a row is hovered or open. */
+#typora-sidebar .outline-expander {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  order: 2;
+  width: 16px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-faint);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#typora-sidebar .outline-expander::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+#typora-sidebar .outline-item-wrapper.outline-item-open > .outline-item > .outline-expander::before {
+  margin-top: 2px;
+  transform: rotate(45deg);
+}
+
+#typora-sidebar .outline-item-wrapper.outline-item-open > .outline-item > .outline-expander,
+#typora-sidebar .outline-item:hover .outline-expander {
+  opacity: 1;
+}
+
+#typora-sidebar .outline-item-single > .outline-item > .outline-expander,
+.no-collapse-outline #typora-sidebar .outline-expander,
+.ty-on-outline-filter #typora-sidebar .outline-expander {
+  display: none;
+}
+
+/* Seamless-mode title strip: paint it paper so the window top and the panel
+   read as one continuous surface. */
+titlebar {
+  background: var(--paper) !important;
+}
+
+/* In seamless mode the document scrolls under the native title bar. The
+   <titlebar> element comes before <content> in the DOM and both are
+   positioned, so with no stacking order the document paints above the
+   paper strip and scrolled text shows through behind the file name. Raise
+   the strip above the document, below Typora's menus and panels (z-index
+   899+), and leave fullscreen alone. */
+.mac-seamless-mode:not(.typora-fullscreen) titlebar {
+  z-index: 30;
+}
+
+#top-titlebar,
+#w-top-titlebar {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 12px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.toolbar-icon {
+  color: var(--ink-muted);
+  border-radius: 4px;
+}
+
+.toolbar-icon:hover {
+  color: var(--ink);
+  background: rgba(35, 31, 32, 0.055);
+}
+
+#md-searchpanel {
+  background: var(--paper-sunk);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+
+#md-searchpanel input {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.megamenu-menu,
+.megamenu-content {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.dropdown-menu {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(35, 31, 32, 0.10);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+
+.dropdown-menu .divider {
+  border-color: var(--rule-soft);
+}
+
+.modal-dialog {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(35, 31, 32, 0.16);
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+.btn {
+  font-family: var(--sans);
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: #000;
+  border-color: #000;
+}
+
+.footer-word-count,
+#footer-word-count {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFCABD;
+  border: 3px solid var(--paper);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BDB7A8;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive screen layout
+   -------------------------------------------------------------------------- */
+
+@media screen and (max-width: 900px) {
+  #write {
+    padding: 56px 32px 96px;
+    font-size: 17px;
+  }
+
+  #write h1 {
+    font-size: 36px;
+  }
+
+  #write h2 {
+    font-size: 22px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  #write {
+    padding: 40px 22px 80px;
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  #write h1 {
+    font-size: 31px;
+  }
+
+  #write h1 + p {
+    font-size: 1.06em;
+  }
+
+  #write h2 {
+    font-size: 20px;
+  }
+
+  #write h3 {
+    font-size: 17px;
+  }
+
+  #write blockquote {
+    margin-left: 22px;
+  }
+
+  #write pre.md-fences,
+  #write > pre {
+    margin-left: 0;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+
+  #write ul,
+  #write ol {
+    padding-left: 24px;
+  }
+
+  #write ul > li::before {
+    left: -24px;
+    width: 24px;
+  }
+
+  #write table {
+    font-size: 0.84em;
+  }
+
+  #write th,
+  #write td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* ==========================================================================
+   PRINT — US Letter, matched to the Anthropic research report
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: 612pt 792pt;
+    margin: 18.15mm 19.05mm 18mm;
+
+    @bottom-left {
+      content: string(doctitle);
+      font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+      font-weight: 600;
+      font-size: 8pt;
+      line-height: 1;
+      color: #939598;
+      vertical-align: top;
+      padding-top: 18pt;
+      text-align: left;
+    }
+
+    @bottom-right {
+      content: counter(page);
+      font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+      font-weight: 600;
+      font-size: 8pt;
+      line-height: 1;
+      color: #939598;
+      vertical-align: top;
+      padding-top: 18pt;
+      text-align: right;
+    }
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #231F20 !important;
+  }
+
+  body.typora-export,
+  .typora-export {
+    background: #fff !important;
+  }
+
+  #write {
+    box-sizing: border-box;
+    width: 504pt;
+    max-width: 504pt;
+    margin: 0 auto !important;
+    padding: 0 44pt 0 54pt !important;
+    background: transparent !important;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 11pt;
+    line-height: 18pt;
+    color: #231F20;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* Running header: the document's own H1. Empty if there is no H1. */
+  #write h1 {
+    string-set: doctitle content(text);
+  }
+
+  #write h1,
+  #write h2,
+  #write h3,
+  #write h4,
+  #write h5,
+  #write h6 {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    color: #231F20;
+    break-after: avoid-page;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Title block ---------------------------------------------------------- */
+
+  #write h1 {
+    font-family: "Anthropic Serif Display", "Anthropic Serif Text",
+                 "Anthropic Serif SC Display", "Anthropic Serif SC", Georgia, serif;
+    font-weight: 400;
+    font-size: 34pt;
+    line-height: 1.16;
+    letter-spacing: -0.006em;
+    margin: 0 0 22pt;
+  }
+
+  #write h1::after {
+    content: "";
+    display: block;
+    width: 265pt;
+    height: 0.75pt;
+    margin-top: 16pt;
+    background: #231F20;
+    opacity: 1;
+  }
+
+  #write h1 + p {
+    margin: 0 0 30pt;
+    max-width: none;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 13pt;
+    line-height: 20pt;
+    color: #414042;
+  }
+
+  #write h2 {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    font-size: 15pt;
+    line-height: 19.5pt;
+    letter-spacing: -0.002em;
+    margin: 0 0 14pt;
+  }
+
+  #write > h2:first-child {
+    margin-top: 0;
+  }
+
+  #write h3 {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    font-size: 11pt;
+    line-height: 18pt;
+    letter-spacing: 0;
+    margin: -4pt 0 0;
+  }
+
+  #write h4 {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    font-size: 10.5pt;
+    line-height: 15pt;
+    margin: 10pt 0 0;
+  }
+
+  #write h5 {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    font-size: 8pt;
+    line-height: 12pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #414042;
+    margin: 9pt 0 0;
+  }
+
+  #write h6 {
+    font-family: "Anthropic Serif Text", "Anthropic Kai SC", "Anthropic Serif SC",
+                 Georgia, serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 10.5pt;
+    line-height: 15pt;
+    color: #414042;
+    margin: 9pt 0 0;
+  }
+
+  /* Body ----------------------------------------------------------------- */
+
+  #write p {
+    margin: 0 0 14.4pt;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 11pt;
+    line-height: 18pt;
+    color: #231F20;
+    orphans: 2;
+    widows: 2;
+  }
+
+  #write strong {
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-weight: 600;
+    color: #231F20;
+  }
+
+  #write em {
+    font-style: italic;
+  }
+
+  #write a {
+    color: #315F9D;
+    text-decoration: underline;
+    text-decoration-thickness: 0.5pt;
+    text-underline-offset: 1.5pt;
+    text-decoration-color: #315F9D;
+  }
+
+  #write a:hover {
+    color: #315F9D;
+  }
+
+  #write h1 a,
+  #write h2 a,
+  #write h3 a,
+  #write h4 a,
+  #write h5 a,
+  #write h6 a,
+  #write .md-toc a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #write mark {
+    background: #E4EBE6;
+    color: #231F20;
+  }
+
+  #write sup,
+  #write sub {
+    font-size: 6.4pt;
+    line-height: 0;
+  }
+
+  #write sup {
+    vertical-align: super;
+  }
+
+  #write sub {
+    vertical-align: sub;
+  }
+
+  /* Lists ---------------------------------------------------------------- */
+
+  #write ul,
+  #write ol {
+    margin: 0 -8pt 14.4pt 0;
+    padding: 0 0 0 18pt;
+    font-size: 11pt;
+    line-height: 18pt;
+  }
+
+  #write ul {
+    list-style: none;
+  }
+
+  #write ul > li {
+    position: relative;
+    margin: 0 0 4.5pt;
+    padding-left: 0;
+  }
+
+  #write ul > li::before {
+    content: "•";
+    position: absolute;
+    left: -18pt;
+    top: 0;
+    width: 18pt;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 9pt;
+    line-height: 18pt;
+    color: #231F20;
+  }
+
+  #write ol {
+    list-style: none;
+  }
+
+  #write ol > li {
+    position: relative;
+    margin: 0 0 4.5pt;
+    padding-left: 0;
+  }
+
+  #write ol > li::before {
+    content: counter(list-item) ". ";
+    position: absolute;
+    left: -18pt;
+    top: 0;
+    width: 18pt;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 10pt;
+    line-height: 18pt;
+    color: #414042;
+  }
+
+  #write li:last-child {
+    margin-bottom: 0;
+  }
+
+  #write li > p {
+    margin: 0;
+  }
+
+  #write li > ul,
+  #write li > ol {
+    margin: 4.5pt 0 0;
+    padding-left: 18pt;
+  }
+
+  #write .task-list-item::before,
+  #write li.task-list-item::before {
+    content: none;
+  }
+
+  #write .task-list-item input[type="checkbox"] {
+    width: 8pt;
+    height: 8pt;
+    margin: 0 4pt 0 0;
+    accent-color: #231F20;
+  }
+
+  /* Quotes --------------------------------------------------------------- */
+
+  #write blockquote {
+    margin: 0 0 14.4pt 36pt;
+    padding: 0;
+    border: 0;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 11pt;
+    line-height: 18pt;
+    color: #231F20;
+  }
+
+  #write blockquote p {
+    margin: 0 0 14.4pt;
+  }
+
+  #write blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Code ----------------------------------------------------------------- */
+
+  #write pre,
+  #write pre *,
+  #write code,
+  #write tt {
+    text-transform: none;
+  }
+
+  #write code,
+  #write tt {
+    font-family: "Anthropic Mono", "Anthropic Mono SC", monospace;
+    font-size: 9.5pt;
+    line-height: inherit;
+    color: #231F20;
+    background: #E6E7E8;
+    padding: 0 2pt;
+    border-radius: 0;
+  }
+
+  #write > pre,
+  #write pre.md-fences {
+    box-sizing: border-box;
+    display: block;
+    width: 438.16pt;
+    max-width: 438.16pt;
+    margin: 14.4pt 0 14.4pt -21.16pt;
+    padding: 7.5pt 22.7pt 7.5pt 21.16pt;
+    font-family: "Anthropic Mono", "Anthropic Mono SC", monospace;
+    font-size: 9pt;
+    line-height: 15pt;
+    color: #231F20;
+    background: #E6E7E8;
+    border: 0;
+    border-radius: 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    overflow: visible;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #write pre code {
+    font-family: "Anthropic Mono", "Anthropic Mono SC", monospace;
+    font-size: 9pt;
+    line-height: 15pt;
+    background: transparent;
+    padding: 0;
+    color: #231F20;
+  }
+
+  #write pre .CodeMirror,
+  #write pre .CodeMirror * {
+    font-family: "Anthropic Mono", "Anthropic Mono SC", monospace !important;
+    font-size: 9pt !important;
+    line-height: 15pt !important;
+    color: #231F20 !important;
+    background: transparent !important;
+    font-style: normal !important;
+  }
+
+  #write pre.md-fences .CodeMirror-line {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent !important;
+  }
+
+  #write .CodeMirror-gutters,
+  #write .CodeMirror-linenumber,
+  #write .md-lang,
+  #write .code-tooltip {
+    display: none !important;
+  }
+
+  /* Tables --------------------------------------------------------------- */
+
+  #write > table,
+  #write .table-figure,
+  #write figure.table {
+    width: 504pt;
+    margin: 14.4pt -44pt 18pt -54pt;
+  }
+
+  #write > table,
+  #write table {
+    width: 504pt;
+    border-collapse: collapse;
+    border-top: 0.75pt solid #231F20;
+    border-bottom: 0.75pt solid #231F20;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 9.5pt;
+    line-height: 14pt;
+    color: #231F20;
+  }
+
+  #write .table-figure table,
+  #write figure.table table {
+    width: 100%;
+    margin: 0;
+  }
+
+  #write th {
+    padding: 5pt 6pt;
+    border: 0;
+    border-bottom: 0.5pt solid #231F20;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 8pt;
+    font-weight: 600;
+    line-height: 11pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #414042;
+    vertical-align: bottom;
+  }
+
+  #write td {
+    padding: 5pt 6pt;
+    border: 0;
+    border-bottom: 0.5pt solid #D1D3D4;
+    vertical-align: top;
+  }
+
+  #write tr:last-child td {
+    border-bottom: 0;
+  }
+
+  #write tbody tr:hover {
+    background: transparent;
+  }
+
+  #write thead {
+    display: table-header-group;
+  }
+
+  #write tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Figures -------------------------------------------------------------- */
+
+  #write img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  #write > p:has(> img:only-child),
+  #write p.md-image {
+    width: 504pt;
+    margin: 14.4pt -44pt 0 -54pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write > p:has(> img:only-child) img,
+  #write p.md-image img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  #write > p:has(> img:only-child) + p {
+    width: 504pt;
+    margin: 14.4pt -44pt 14.4pt -54pt;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 8pt;
+    line-height: 11pt;
+    color: #414042;
+  }
+
+  #write > p:has(> img:only-child) + p strong {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    color: #231F20;
+  }
+
+  #write figure {
+    width: 504pt;
+    margin: 14.4pt -44pt 0 -54pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write figure img {
+    width: 100%;
+    margin: 0;
+  }
+
+  #write figcaption {
+    margin-top: 14.9pt;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 8pt;
+    line-height: 11pt;
+    color: #414042;
+  }
+
+  #write figcaption strong {
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-weight: 600;
+    color: #231F20;
+  }
+
+  /* Rules ---------------------------------------------------------------- */
+
+  #write hr {
+    width: 100%;
+    height: 0;
+    margin: 24pt 0;
+    border: 0;
+    border-top: 0.5pt solid #D1D3D4;
+  }
+
+  /* Contents ------------------------------------------------------------- */
+
+  #write .md-toc {
+    margin: 0 0 24pt;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 9pt;
+    line-height: 14pt;
+    color: #231F20;
+  }
+
+  #write .md-toc-item {
+    margin: 0 0 3pt;
+  }
+
+  #write .md-toc-item a {
+    color: #231F20;
+    text-decoration: none;
+  }
+
+  #write .md-toc-h1 {
+    font-weight: 600;
+  }
+
+  #write .md-toc-h2,
+  #write .md-toc-h3 {
+    padding-left: 0;
+    color: #414042;
+  }
+
+  /* Footnotes ------------------------------------------------------------ */
+
+  #write sup,
+  #write .md-footnote {
+    font-size: 6.4pt;
+    line-height: 0;
+    vertical-align: super;
+    color: #231F20;
+  }
+
+  #write sup a,
+  #write .footnote-ref {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #write .footnotes,
+  #write .footnote {
+    margin: 24pt 0 0;
+    padding: 0;
+    border: 0;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 8pt;
+    line-height: 11pt;
+    color: #231F20;
+  }
+
+  #write .footnotes::before,
+  #write .footnote::before {
+    display: none;
+  }
+
+  #write .footnotes hr,
+  #write .footnote hr {
+    display: block;
+    width: 207pt;
+    height: 0;
+    margin: 0 0 18.6pt -9pt;
+    padding: 0;
+    border: 0;
+    border-top: 0.25pt solid #231F20;
+    background: none;
+  }
+
+  #write .footnotes ol,
+  #write .footnote ol {
+    margin: 0 -8pt 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #write .footnotes li,
+  #write .footnote li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  #write .footnotes li::before,
+  #write .footnote li::before {
+    content: counter(list-item);
+    position: absolute;
+    left: -9pt;
+    top: -2pt;
+    width: 9pt;
+    font-family: "Anthropic Serif Text", "Anthropic Serif SC", Georgia, serif;
+    font-size: 6.5pt;
+    line-height: 1;
+    color: #231F20;
+  }
+
+  #write .footnotes p,
+  #write .footnote p {
+    margin: 0;
+    font-size: 8pt;
+    line-height: 11pt;
+    color: #231F20;
+  }
+
+  #write .footnote-backref {
+    display: none;
+  }
+
+  /* YAML / metadata ------------------------------------------------------ */
+
+  #write pre.md-meta-block {
+    width: auto;
+    max-width: none;
+    margin: 0 0 22pt;
+    padding: 0 0 8pt;
+    border: 0;
+    border-bottom: 0.5pt solid #D1D3D4;
+    background: transparent;
+    font-family: "Anthropic Sans Text", "Anthropic Sans SC", sans-serif;
+    font-size: 8pt;
+    line-height: 12pt;
+    color: #414042;
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+
+  /* Page-break behaviour ------------------------------------------------- */
+
+  #write p,
+  #write li,
+  #write blockquote {
+    orphans: 2;
+    widows: 2;
+  }
+
+  #write > pre,
+  #write pre.md-fences,
+  #write table,
+  #write figure,
+  #write > p:has(> img:only-child) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write h2,
+  #write h3,
+  #write h4,
+  #write h5,
+  #write h6 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+
+  #write h2 + p,
+  #write h3 + p,
+  #write h4 + p,
+  #write h5 + p,
+  #write h6 + p {
+    break-before: avoid-page;
+    page-break-before: avoid;
+  }
+
+  /* Hide application chrome if it reaches the print surface. */
+  #typora-sidebar,
+  #top-titlebar,
+  #w-top-titlebar,
+  titlebar,
+  .toolbar-icon,
+  .footer-word-count,
+  #footer-word-count,
+  .typora-export-sidebar,
+  .typora-export-footer,
+  .code-tooltip,
+  .md-lang,
+  #md-searchpanel {
+    display: none !important;
+  }
+}
