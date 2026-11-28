@@ -235,3 +235,7 @@ Typora 的 `.footnotes` 和 Python-Markdown 的 `.footnote` 容器都有样式�
 中文伴随字体为 Noto Serif SC、Noto Sans SC 和 Noto Sans Mono CJK SC（SIL Open Font License，来自 Noto 项目），以及 LXGW WenKai（LXGW，SIL OFL 1.1）。LXGW WenKai 的保留名称附带一项额外许可，允许仅为网页字体分发而转换的 WOFF/WOFF2 子集——本主题正是这样分发它的。三份许可文件保存在 `anthropic-research-fonts/cjk/` 中，与子集放在一起。
 
 演示文章和图表是原创的，仅用于展示主题的排版、图、代码、表格与脚注处理。
+
+## 开源协议
+
+本主题自有文件（CSS、演示文章、预览图与文档）以 [MIT 许可证](LICENSE) 发布。随附的中文 WOFF2 子集仍按上述 SIL Open Font License 授权；Anthropic 的拉丁字体不在本协议范围内，也不随本仓库分发。

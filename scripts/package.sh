@@ -15,7 +15,7 @@ rm -f "$out"
 zip -r -q "$out" \
   anthropic-research.css \
   anthropic-research-fonts \
-  README.md README.zh.md CHANGELOG.md \
+  README.md README.zh.md CHANGELOG.md LICENSE \
   -x '*.DS_Store' 'anthropic-research-fonts/*.otf'
 
 echo "built: $out"

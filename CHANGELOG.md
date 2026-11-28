@@ -8,6 +8,10 @@ All notable changes to the Anthropic Research theme are documented here. The pro
 
 ## [Unreleased]
 
+### Added
+
+- MIT License for the theme's CSS, demo, previews, and documentation.
+
 ## [1.0.0] - 2026-11-28
 
 Initial public release.

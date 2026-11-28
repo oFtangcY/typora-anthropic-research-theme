@@ -235,3 +235,7 @@ This is a fan-made theme and is not affiliated with or endorsed by Anthropic. Cl
 The Chinese companions are Noto Serif SC, Noto Sans SC, and Noto Sans Mono CJK SC (SIL Open Font License, from the Noto project), plus LXGW WenKai by LXGW (SIL OFL 1.1). LXGW WenKai's reserved names carry an additional permission for subsets converted to WOFF/WOFF2 solely for web-font delivery, which is how the theme ships it. The three licence files are kept beside the subsets in `anthropic-research-fonts/cjk/`.
 
 The demonstration essay and the chart are original and are included only to exercise the theme's typography, figure, code, table, and footnote treatments.
+
+## License
+
+The theme's own files — CSS, demo article, preview images, and documentation — are released under the [MIT License](LICENSE). The bundled Chinese WOFF2 subsets remain under the SIL Open Font License described above; Anthropic's Latin fonts are not covered by this license and are not distributed in this repository.
